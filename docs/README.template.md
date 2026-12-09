@@ -96,6 +96,16 @@ appears. Each eval compares the newest checkpoint with the one four evals earlie
 
 {{dev_table}}
 
+## Dashboard
+
+`web/` shows the same results (React, Vite, Motion; `npm run dev` in `web/`). The screenshots are of the held-out split.
+
+![Overview: ship-or-hold record of every design](docs/screenshots/overview.png)
+
+![One comparison skill by skill, and the judge's blind spots](docs/screenshots/skill-ledger.png)
+
+![A training run that lost a judge-blind skill, and the monitors compared](docs/screenshots/run-monitor.png)
+
 ## How it works
 
 ```

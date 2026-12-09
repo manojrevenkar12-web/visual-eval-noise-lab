@@ -21,25 +21,25 @@ It is measured on a simulated world where the true quality of every checkpoint o
 ship-or-hold call and each alarm can be scored. For scale: a 52% win rate from 1,600 arena votes has a 90%
 interval of 49.9% to 54.0%.
 
-## Results: ship or hold, 720 dev comparisons
+## Results: ship or hold, 720 held-out comparisons
 
-A candidate checkpoint should ship when its product-weighted quality gain is worth having (truth: 30%
+A candidate checkpoint should ship when its product-weighted quality gain is worth having (truth: 28%
 of candidates) and no skill loses more than 3 quality points.
 
 | | Platform | Human arena (status quo) | VLM judge with intervals |
 |---|---:|---:|---:|
-| Right ship-or-hold calls | **88.3%** | 50.0% | 66.2% |
-| Harmful candidates shipped | **4** | 218 | 210 |
+| Right ship-or-hold calls | **90.1%** | 48.5% | 64.0% |
+| Harmful candidates shipped | **2** | 227 | 228 |
 | Cost per decision | €771 | €425 | |
 
-- Against the human arena: +38.3 points (95% interval +33.8 points to +42.9 points) more right calls. Against the VLM judge with intervals: +22.1 points (95% interval +17.6 points to +26.4 points).
+- Against the human arena: +41.7 points (95% interval +36.9 points to +46.2 points) more right calls. Against the VLM judge with intervals: +26.1 points (95% interval +21.5 points to +30.4 points).
 - The arena and the judge ship candidates whose gains hide a loss: prettier images that lost text rendering,
   or a model that got better at three skills and worse at counting. Both arena voters and the judge reward
-  aesthetics, and the judge barely sees audio sync, counting, text rendering.
-- The platform pays for this with real wins it holds back (62), mostly small ones its intervals cannot
+  aesthetics, and the judge barely sees audio sync, motion coherence, spatial relations, text rendering.
+- The platform pays for this with real wins it holds back (57), mostly small ones its intervals cannot
   separate from zero. It also costs more per decision, mainly in human ratings.
-- Its 90% interval on the product-weighted gain covers the true gain 88.8% of the time.
-- It found 90% of the judge's blind spots from data alone; 86% of the skills it
+- Its 90% interval on the product-weighted gain covers the true gain 85.8% of the time.
+- It found 81% of the judge's blind spots from data alone; 89% of the skills it
   flagged were truly blind.
 
 ![Right ship-or-hold calls](docs/charts/right-calls.svg)
@@ -50,54 +50,54 @@ of candidates) and no skill loses more than 3 quality points.
 
 | Design | Right calls | Harmful ships | Real wins held | Cost per decision | Human ratings |
 |---|---:|---:|---:|---:|---:|
-| CLIP score and FID | 57.2% | 178 | 74 | €33 | 0 |
-| Human arena win rate (status quo) | 50.0% | 218 | 27 | €425 | 0 |
-| VLM judge mean score | 49.7% | 224 | 23 | €23 | 0 |
-| VLM judge with intervals | 66.2% | 210 | 9 | €281 | 0 |
-| **Platform** | 88.3% | 4 | 62 | €771 | 1,400 |
-| Platform, seeds not shared | 84.4% | 19 | 83 | €771 | 1,400 |
-| Platform, same human budget spread evenly | 89.4% | 4 | 59 | €771 | 1,400 |
-| Platform, no human anchor | 83.9% | 85 | 4 | €281 | 0 |
-| Platform, benchmark weights | 86.1% | 4 | 76 | €771 | 1,400 |
+| CLIP score and FID | 58.2% | 169 | 69 | €33 | 0 |
+| Human arena win rate (status quo) | 48.5% | 227 | 15 | €425 | 0 |
+| VLM judge mean score | 48.5% | 235 | 20 | €23 | 0 |
+| VLM judge with intervals | 64.0% | 228 | 9 | €281 | 0 |
+| **Platform** | 90.1% | 2 | 57 | €771 | 1,400 |
+| Platform, seeds not shared | 84.9% | 25 | 72 | €771 | 1,400 |
+| Platform, same human budget spread evenly | 90.8% | 3 | 51 | €771 | 1,400 |
+| Platform, no human anchor | 80.7% | 112 | 2 | €281 | 0 |
+| Platform, benchmark weights | 89.0% | 5 | 58 | €771 | 1,400 |
 | Oracle (true quality) | 100.0% | 0 | 0 | €0 | 0 |
 
 What each ablation shows:
-- **Seeds not shared:** 19 harmful ships; right calls fall by +3.9 points (95% interval +1.0 points to +6.8 points).
-- **No human anchor:** the judge alone ships 85 harmful candidates. Its interval covers the true
-  gain 33.9% of the time, because it measures the judge's scale, not quality.
-- **Benchmark weights:** the interval covers the true gain only 75.7% of the time. The estimate is
+- **Seeds not shared:** 25 harmful ships; right calls fall by +5.3 points (95% interval +2.6 points to +8.1 points).
+- **No human anchor:** the judge alone ships 112 harmful candidates. Its interval covers the true
+  gain 32.6% of the time, because it measures the judge's scale, not quality.
+- **Benchmark weights:** the interval covers the true gain only 78.3% of the time. The estimate is
   precise, but about the wrong mix of skills.
 - **Even human budget:** spreading the same human ratings evenly instead of where intervals are widest makes
-  about as many right calls (−1.1 points (95% interval −3.5 points to +1.2 points) in favour of adaptive). Its intervals cover the truth less often
-  (85.6%). Adaptive allocation earns its place through honest intervals, not through better calls.
+  about as many right calls (−0.7 points (95% interval −3.1 points to +1.7 points) in favour of adaptive). Its intervals cover the truth less often
+  (84.0%). Adaptive allocation earns its place through honest intervals, not through better calls.
 
 ### By kind of candidate
 
 | Candidate | Count | Human arena win rate (status quo) | VLM judge with intervals | Platform |
 |---|---:|---:|---:|---:|
-| Prettier, but a skill got worse | 144 | 0.0% | 0.0% | 97.2% |
-| Broad win | 180 | 88.9% | 97.8% | 78.9% |
-| Gains that hide a loss | 144 | 48.6% | 54.2% | 100.0% |
-| No real change | 144 | 50.0% | 94.4% | 95.1% |
-| Small win | 108 | 53.7% | 80.6% | 67.6% |
+| Prettier, but a skill got worse | 144 | 0.0% | 0.0% | 98.6% |
+| Broad win | 180 | 95.0% | 95.6% | 78.3% |
+| Gains that hide a loss | 144 | 42.4% | 41.7% | 100.0% |
+| No real change | 144 | 43.1% | 95.8% | 95.8% |
+| Small win | 108 | 50.9% | 84.3% | 77.8% |
 
 ### One comparison, skill by skill
 
-A candidate whose gains hide a loss on anatomy hands. The arena said: *candidate preferred in 53.1% of 1600 votes*. The platform said:
-*regression on anatomy_hands; overall gain not shown: +0.0049 [-0.0060, +0.0158]*. Figures are quality points (0 to 100).
+A candidate whose gains hide a loss on counting. The arena said: *candidate preferred in 53.6% of 1600 votes*. The platform said:
+*regression on counting; overall gain not shown: +0.0031 [-0.0075, +0.0138]*. Figures are quality points (0 to 100).
 
 | Skill | True change | Platform estimate (90% interval) | Human ratings | Judge-human agreement |
 |---|---:|---:|---:|---:|
-| prompt adherence | +0.0 | −3.1 (−6.2 to −0.1) | 54 | 0.67 |
-| aesthetics | +4.0 | +6.5 (+3.4 to +9.5) | 65 | 0.59 |
-| photorealism | +0.0 | +1.8 (−1.2 to +4.9) | 65 | 0.63 |
-| text rendering | +0.0 | +1.6 (−1.9 to +5.0) | 70 | 0.23, judge blind |
-| counting | +3.8 | +4.5 (+0.7 to +8.3) | 68 | 0.16, judge blind |
-| spatial relations | +0.0 | +1.8 (−1.5 to +5.1) | 75 | 0.48 |
-| anatomy hands (the hidden loss) | −10.0 | −10.1 (−13.1 to −7.0) | 72 | 0.56 |
-| edit preservation | +0.0 | −0.6 (−3.6 to +2.5) | 72 | 0.63 |
-| motion coherence | +0.0 | −1.1 (−4.5 to +2.3) | 70 | 0.49 |
-| audio sync | +2.9 | +4.8 (+1.4 to +8.1) | 88 | 0.13, judge blind |
+| prompt adherence | +0.0 | −0.8 (−4.0 to +2.4) | 60 | 0.56 |
+| aesthetics | +3.9 | +4.1 (+1.2 to +7.1) | 59 | 0.69 |
+| photorealism | +0.0 | +0.7 (−2.7 to +4.0) | 66 | 0.48 |
+| text rendering | +0.0 | −1.0 (−3.9 to +1.8) | 71 | 0.26, judge blind |
+| counting (the hidden loss) | −13.7 | −14.3 (−17.5 to −11.0) | 83 | 0.45 |
+| spatial relations | +0.0 | +3.8 (+0.6 to +7.0) | 86 | 0.20, judge blind |
+| anatomy hands | +0.0 | +1.8 (−1.2 to +4.9) | 72 | 0.51 |
+| edit preservation | +4.7 | +3.9 (+1.1 to +6.6) | 55 | 0.46 |
+| motion coherence | +3.2 | +3.1 (+0.1 to +6.1) | 68 | 0.30, judge blind |
+| audio sync | +0.0 | +1.7 (−1.5 to +4.9) | 81 | 0.18, judge blind |
 
 ### What the judge cannot see
 
@@ -105,13 +105,13 @@ A candidate whose gains hide a loss on anatomy hands. The arena said: *candidate
 |---|---:|---|---:|
 | prompt adherence | 0.90 |  | 2% |
 | aesthetics | 0.90 |  | 1% |
-| photorealism | 0.80 |  | 1% |
-| text rendering | 0.20 | yes | 87% |
-| counting | 0.20 | yes | 88% |
-| spatial relations | 0.55 |  | 11% |
-| anatomy hands | 0.60 |  | 8% |
+| photorealism | 0.80 |  | 2% |
+| text rendering | 0.20 | yes | 88% |
+| counting | 0.45 |  | 25% |
+| spatial relations | 0.30 | yes | 62% |
+| anatomy hands | 0.60 |  | 7% |
 | edit preservation | 0.70 |  | 4% |
-| motion coherence | 0.50 |  | 17% |
+| motion coherence | 0.25 | yes | 78% |
 | audio sync | 0.15 | yes | 95% |
 
 ## Results: watching 180 training runs
@@ -121,23 +121,58 @@ appears. Each eval compares the newest checkpoint with the one four evals earlie
 
 | Monitor | Losses caught | On judge-blind skills | Median delay (evals) | False alarms per 100 evals | New capabilities caught | Cost per eval |
 |---|---:|---:|---:|---:|---:|---:|
-| Aggregate judge score, alarm on a 3-sigma drop | 11/82 | 0/27 | 1 | 0.09 | not tracked | €19 |
-| Per-skill judge CUSUM | 53/82 | 2/27 | 2 | 0.93 | 43/65 | €19 |
-| **Platform: humans where the judge is blind** | 67/82 | 16/27 | 3 | 0.71 | 47/65 | €81 |
+| Aggregate judge score, alarm on a 3-sigma drop | 14/90 | 1/31 | 2 | 0.00 | not tracked | €19 |
+| Per-skill judge CUSUM | 63/90 | 10/31 | 2 | 0.96 | 53/78 | €19 |
+| **Platform: humans where the judge is blind** | 71/90 | 18/31 | 2 | 0.81 | 59/78 | €90 |
 
-- The platform caught 67/82 injected losses, against 53/82 for a per-skill judge CUSUM and 11/82 for an
+- The platform caught 71/90 injected losses, against 63/90 for a per-skill judge CUSUM and 14/90 for an
   aggregate score.
-- On skills the judge cannot see it caught 16/27, against 2/27, because it calibrates once with humans
+- On skills the judge cannot see it caught 18/31, against 10/31, because it calibrates once with humans
   and then routes those skills to a small human panel at every eval.
-- That costs €81 per eval against €19, at 0.71 false alarms per 100 evals.
+- That costs €90 per eval against €19, at 0.81 false alarms per 100 evals.
 
 ![Watching training runs](docs/charts/monitor.svg)
 
 ## Pre-registered claims
 
-_The held-out split has not been run yet._
+**15 of 15 pre-registered claims hold on the held-out split.**
 
+| | Claim | Both sides, measured |
+|---|---|---:|
+| holds | The platform makes at least 25 points more right ship-or-hold calls than the human arena (lower end of the interval). | 0.3694 > 0.25 |
+| holds | It makes at least 12 points more right calls than the VLM judge with intervals. | 0.2153 > 0.12 |
+| holds | At least 82% of its calls are right (lower end of the interval). | 0.8792 ≥ 0.82 |
+| holds | It ships at most 2 harmful candidates per 100 comparisons. | 0.2778 ≤ 2 |
+| holds | The human arena ships at least 15 harmful candidates per 100. | 31.53 ≥ 15 |
+| holds | The VLM judge with intervals ships at least 15 harmful candidates per 100. | 31.67 ≥ 15 |
+| holds | Without the human anchor the same platform ships at least 5 harmful candidates per 100. | 15.56 ≥ 5 |
+| holds | Not sharing seeds between checkpoints at least doubles the harmful ships. | 25 ≥ 4 |
+| holds | The platform's 90% interval on the product-weighted gain covers the true gain at least 82% of the time. | 0.8583 ≥ 0.82 |
+| holds | Weighting skills by the benchmark instead of the product covers the true gain at least 5 points less often. | 0.7833 ≤ 0.8083 |
+| holds | It finds at least 75% of the skills the judge cannot see. | 0.808 ≥ 0.75 |
+| holds | At least 70% of the skills it calls blind are blind. | 0.8885 ≥ 0.7 |
+| holds | The training-run monitor catches at least 8 points more regressions than per-skill judge CUSUM. | 0.7889 ≥ 0.78 |
+| holds | It catches at least 40% of regressions on skills the judge cannot see. | 18 ≥ 12.4 |
+| holds | It raises at most 1.5 false regression alarms per 100 evals. | 0.8108 ≤ 1.5 |
 
+| | Dev | Held-out |
+|---|---:|---:|
+| Platform right calls | 88.3% | 90.1% |
+| Human arena right calls | 50.0% | 48.5% |
+| Platform harmful ships | 4 | 2 |
+| Blind skills found (recall / precision) | 90% / 86% | 81% / 89% |
+| Monitor: losses caught | 67/82 | 71/90 |
+| Monitor: losses caught on judge-blind skills | 16/27 | 18/31 |
+
+## Dashboard
+
+`web/` shows the same results (React, Vite, Motion; `npm run dev` in `web/`). The screenshots are of the held-out split.
+
+![Overview: ship-or-hold record of every design](docs/screenshots/overview.png)
+
+![One comparison skill by skill, and the judge's blind spots](docs/screenshots/skill-ledger.png)
+
+![A training run that lost a judge-blind skill, and the monitors compared](docs/screenshots/run-monitor.png)
 
 ## How it works
 
