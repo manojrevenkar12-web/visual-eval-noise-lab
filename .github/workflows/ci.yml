@@ -1,0 +1,46 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - run: pip install -e ".[dev]"
+      - run: ruff check src tests && ruff format --check src tests
+      - run: pytest -p no:warnings
+        env: {OMP_NUM_THREADS: "1"}
+
+  reproduce:
+    # The README and charts must be what the committed results generate, and the study must still run.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - run: pip install -e .
+      - run: vel readme && git diff --exit-code README.md docs/charts
+      - run: vel dev --replicates 1 --workers 1
+        env: {OMP_NUM_THREADS: "1"}
+      - name: Once run, the held-out split refuses a second run
+        run: if [ -f results/heldout.lock ]; then vel heldout; test $? -eq 2; fi
+        shell: bash {0}
+
+  web:
+    runs-on: ubuntu-latest
+    defaults:
+      run: {working-directory: web}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with: {version: 10}
+      - uses: actions/setup-node@v4
+        with: {node-version: 22, cache: pnpm, cache-dependency-path: web/pnpm-lock.yaml}
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm test
+      - run: pnpm build

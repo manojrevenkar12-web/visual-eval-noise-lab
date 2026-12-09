@@ -1,0 +1,49 @@
+# Written against the dev results before the held-out split is run. Checked once, by `vel heldout`.
+# A check compares two terms: a number, or a path into the results (design.<name>.<key>, cmp.<name>.<key>,
+# monitor.<name>.<key>), optionally times a number.
+claims:
+  - id: beats-arena
+    text: The platform makes at least 25 points more right ship-or-hold calls than the human arena (lower end of the interval).
+    check: cmp.arena.right.lo > 0.25
+  - id: beats-judge-with-intervals
+    text: It makes at least 12 points more right calls than the VLM judge with intervals.
+    check: cmp.judge_ci.right.lo > 0.12
+  - id: right-calls
+    text: At least 82% of its calls are right (lower end of the interval).
+    check: design.platform.right.lo >= 0.82
+  - id: harmful-ships-rare
+    text: It ships at most 2 harmful candidates per 100 comparisons.
+    check: design.platform.harmful_per_100.mean <= 2
+  - id: arena-ships-harm
+    text: The human arena ships at least 15 harmful candidates per 100.
+    check: design.arena.harmful_per_100.mean >= 15
+  - id: judge-ships-harm
+    text: The VLM judge with intervals ships at least 15 harmful candidates per 100.
+    check: design.judge_ci.harmful_per_100.mean >= 15
+  - id: anchor-needed
+    text: Without the human anchor the same platform ships at least 5 harmful candidates per 100.
+    check: design.platform_judge_only.harmful_per_100.mean >= 5
+  - id: pairing-helps
+    text: Not sharing seeds between checkpoints at least doubles the harmful ships.
+    check: design.platform_unpaired.harmful_ships >= design.platform.harmful_ships * 2
+  - id: intervals-cover
+    text: The platform's 90% interval on the product-weighted gain covers the true gain at least 82% of the time.
+    check: design.platform.coverage >= 0.82
+  - id: benchmark-weights-miss
+    text: Weighting skills by the benchmark instead of the product covers the true gain at least 5 points less often.
+    check: design.platform_benchmark_weights.coverage <= design.platform.coverage - 0.05
+  - id: blind-spots-found
+    text: It finds at least 75% of the skills the judge cannot see.
+    check: design.platform.blind_recall >= 0.75
+  - id: blind-spots-precise
+    text: At least 70% of the skills it calls blind are blind.
+    check: design.platform.blind_precision >= 0.70
+  - id: monitor-catches-more
+    text: The training-run monitor catches at least 8 points more regressions than per-skill judge CUSUM.
+    check: monitor.platform.detection.mean >= monitor.skill_cusum_judge.detection.mean + 0.08
+  - id: monitor-blind
+    text: It catches at least 40% of regressions on skills the judge cannot see.
+    check: monitor.platform.blind_detected >= monitor.platform.blind_regressions * 0.4
+  - id: monitor-false-alarms
+    text: It raises at most 1.5 false regression alarms per 100 evals.
+    check: monitor.platform.false_down_per_100 <= 1.5

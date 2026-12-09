@@ -1,0 +1,1872 @@
+{
+ "split": "dev",
+ "seed": 11,
+ "replicates": 6,
+ "comparisons_n": 720,
+ "generated_at": "2026-12-09T13:24:02+00:00",
+ "skills": [
+  "prompt_adherence",
+  "aesthetics",
+  "photorealism",
+  "text_rendering",
+  "counting",
+  "spatial_relations",
+  "anatomy_hands",
+  "edit_preservation",
+  "motion_coherence",
+  "audio_sync"
+ ],
+ "truly_blind": [
+  "audio_sync",
+  "counting",
+  "text_rendering"
+ ],
+ "judge_sensitivity": {
+  "prompt_adherence": 0.9,
+  "aesthetics": 0.9,
+  "photorealism": 0.8,
+  "text_rendering": 0.2,
+  "counting": 0.2,
+  "spatial_relations": 0.55,
+  "anatomy_hands": 0.6,
+  "edit_preservation": 0.7,
+  "motion_coherence": 0.5,
+  "audio_sync": 0.15
+ },
+ "designs": [
+  {
+   "name": "auto_metrics",
+   "label": "CLIP score and FID",
+   "right": {
+    "mean": 0.5722222222222222,
+    "lo": 0.5347222222222222,
+    "hi": 0.6083333333333333
+   },
+   "harmful_ships": 178,
+   "harmful_per_100": {
+    "mean": 24.72222222222222,
+    "lo": 21.666666666666668,
+    "hi": 27.916666666666668
+   },
+   "missed_wins": 74,
+   "other_wrong": 56,
+   "shipped": 374,
+   "cost_eur": 32.800000000000004,
+   "human_ratings": 0.0,
+   "by_kind": {
+    "aesthetic_tradeoff": 0.14583333333333334,
+    "broad_win": 0.6888888888888889,
+    "hidden_regression": 0.6180555555555556,
+    "no_change": 0.7430555555555556,
+    "small_win": 0.6574074074074074
+   }
+  },
+  {
+   "name": "arena",
+   "label": "Human arena win rate (status quo)",
+   "right": {
+    "mean": 0.5,
+    "lo": 0.4625,
+    "hi": 0.5375
+   },
+   "harmful_ships": 218,
+   "harmful_per_100": {
+    "mean": 30.27777777777778,
+    "lo": 26.944444444444443,
+    "hi": 33.888888888888886
+   },
+   "missed_wins": 27,
+   "other_wrong": 115,
+   "shipped": 520,
+   "cost_eur": 424.64000000000004,
+   "human_ratings": 0.0,
+   "by_kind": {
+    "aesthetic_tradeoff": 0.0,
+    "broad_win": 0.8888888888888888,
+    "hidden_regression": 0.4861111111111111,
+    "no_change": 0.5,
+    "small_win": 0.5370370370370371
+   }
+  },
+  {
+   "name": "judge",
+   "label": "VLM judge mean score",
+   "right": {
+    "mean": 0.49722222222222223,
+    "lo": 0.4597222222222222,
+    "hi": 0.5333333333333333
+   },
+   "harmful_ships": 224,
+   "harmful_per_100": {
+    "mean": 31.11111111111111,
+    "lo": 27.77777777777778,
+    "hi": 34.72222222222222
+   },
+   "missed_wins": 23,
+   "other_wrong": 115,
+   "shipped": 530,
+   "cost_eur": 23.4,
+   "human_ratings": 0.0,
+   "by_kind": {
+    "aesthetic_tradeoff": 0.0,
+    "broad_win": 0.9388888888888889,
+    "hidden_regression": 0.4444444444444444,
+    "no_change": 0.5347222222222222,
+    "small_win": 0.4444444444444444
+   }
+  },
+  {
+   "name": "judge_ci",
+   "label": "VLM judge with intervals",
+   "right": {
+    "mean": 0.6625,
+    "lo": 0.6277430555555555,
+    "hi": 0.6972222222222222
+   },
+   "harmful_ships": 210,
+   "harmful_per_100": {
+    "mean": 29.166666666666668,
+    "lo": 25.833333333333332,
+    "hi": 32.638888888888886
+   },
+   "missed_wins": 9,
+   "other_wrong": 24,
+   "shipped": 439,
+   "cost_eur": 280.80000000000007,
+   "human_ratings": 0.0,
+   "by_kind": {
+    "aesthetic_tradeoff": 0.0,
+    "broad_win": 0.9777777777777777,
+    "hidden_regression": 0.5416666666666666,
+    "no_change": 0.9444444444444444,
+    "small_win": 0.8055555555555556
+   }
+  },
+  {
+   "name": "platform",
+   "label": "Platform",
+   "right": {
+    "mean": 0.8833333333333333,
+    "lo": 0.8597222222222223,
+    "hi": 0.9055555555555556
+   },
+   "harmful_ships": 4,
+   "harmful_per_100": {
+    "mean": 0.5555555555555556,
+    "lo": 0.1388888888888889,
+    "hi": 1.1111111111111112
+   },
+   "missed_wins": 62,
+   "other_wrong": 18,
+   "shipped": 174,
+   "cost_eur": 770.7951388888889,
+   "human_ratings": 1399.986111111111,
+   "by_kind": {
+    "aesthetic_tradeoff": 0.9722222222222222,
+    "broad_win": 0.7888888888888889,
+    "hidden_regression": 1.0,
+    "no_change": 0.9513888888888888,
+    "small_win": 0.6759259259259259
+   },
+   "coverage": 0.8875,
+   "blind_flag_rate": {
+    "prompt_adherence": 0.015277777777777777,
+    "aesthetics": 0.008333333333333333,
+    "photorealism": 0.0125,
+    "text_rendering": 0.8708333333333333,
+    "counting": 0.8791666666666667,
+    "spatial_relations": 0.10555555555555556,
+    "anatomy_hands": 0.08333333333333333,
+    "edit_preservation": 0.044444444444444446,
+    "motion_coherence": 0.16944444444444445,
+    "audio_sync": 0.9486111111111111
+   },
+   "blind_precision": 0.8601150951748562,
+   "blind_recall": 0.899537037037037
+  },
+  {
+   "name": "platform_unpaired",
+   "label": "Platform, seeds not shared",
+   "right": {
+    "mean": 0.8444444444444444,
+    "lo": 0.8166666666666667,
+    "hi": 0.8708333333333333
+   },
+   "harmful_ships": 19,
+   "harmful_per_100": {
+    "mean": 2.638888888888889,
+    "lo": 1.5277777777777777,
+    "hi": 3.888888888888889
+   },
+   "missed_wins": 83,
+   "other_wrong": 10,
+   "shipped": 160,
+   "cost_eur": 770.7980555555555,
+   "human_ratings": 1399.9944444444445,
+   "by_kind": {
+    "aesthetic_tradeoff": 0.875,
+    "broad_win": 0.7166666666666667,
+    "hidden_regression": 0.9930555555555556,
+    "no_change": 0.9722222222222222,
+    "small_win": 0.6481481481481481
+   },
+   "coverage": 0.8625,
+   "blind_flag_rate": {
+    "prompt_adherence": 0.0,
+    "aesthetics": 0.0,
+    "photorealism": 0.0,
+    "text_rendering": 0.05694444444444444,
+    "counting": 0.06805555555555555,
+    "spatial_relations": 0.0,
+    "anatomy_hands": 0.0,
+    "edit_preservation": 0.0,
+    "motion_coherence": 0.0,
+    "audio_sync": 0.31527777777777777
+   },
+   "blind_precision": 1.0,
+   "blind_recall": 0.14675925925925926
+  },
+  {
+   "name": "platform_fixed_anchor",
+   "label": "Platform, same human budget spread evenly",
+   "right": {
+    "mean": 0.8944444444444445,
+    "lo": 0.8722222222222222,
+    "hi": 0.9166666666666666
+   },
+   "harmful_ships": 4,
+   "harmful_per_100": {
+    "mean": 0.5555555555555556,
+    "lo": 0.1388888888888889,
+    "hi": 1.1111111111111112
+   },
+   "missed_wins": 59,
+   "other_wrong": 13,
+   "shipped": 172,
+   "cost_eur": 770.8,
+   "human_ratings": 1400.0,
+   "by_kind": {
+    "aesthetic_tradeoff": 0.9722222222222222,
+    "broad_win": 0.8166666666666667,
+    "hidden_regression": 1.0,
+    "no_change": 0.9444444444444444,
+    "small_win": 0.7129629629629629
+   },
+   "coverage": 0.8555555555555555,
+   "blind_flag_rate": {
+    "prompt_adherence": 0.006944444444444444,
+    "aesthetics": 0.004166666666666667,
+    "photorealism": 0.0125,
+    "text_rendering": 0.8513888888888889,
+    "counting": 0.8458333333333333,
+    "spatial_relations": 0.13333333333333333,
+    "anatomy_hands": 0.09305555555555556,
+    "edit_preservation": 0.022222222222222223,
+    "motion_coherence": 0.1527777777777778,
+    "audio_sync": 0.9430555555555555
+   },
+   "blind_precision": 0.8613502492070684,
+   "blind_recall": 0.8800925925925925
+  },
+  {
+   "name": "platform_judge_only",
+   "label": "Platform, no human anchor",
+   "right": {
+    "mean": 0.8388888888888889,
+    "lo": 0.8111111111111111,
+    "hi": 0.8666666666666667
+   },
+   "harmful_ships": 85,
+   "harmful_per_100": {
+    "mean": 11.805555555555555,
+    "lo": 9.444444444444445,
+    "hi": 14.305555555555555
+   },
+   "missed_wins": 4,
+   "other_wrong": 27,
+   "shipped": 322,
+   "cost_eur": 280.80000000000007,
+   "human_ratings": 0.0,
+   "by_kind": {
+    "aesthetic_tradeoff": 0.5138888888888888,
+    "broad_win": 1.0,
+    "hidden_regression": 0.8958333333333334,
+    "no_change": 0.9375,
+    "small_win": 0.7962962962962963
+   },
+   "coverage": 0.3388888888888889,
+   "blind_flag_rate": {
+    "prompt_adherence": 0.0,
+    "aesthetics": 0.0,
+    "photorealism": 0.0,
+    "text_rendering": 0.0,
+    "counting": 0.0,
+    "spatial_relations": 0.0,
+    "anatomy_hands": 0.0,
+    "edit_preservation": 0.0,
+    "motion_coherence": 0.0,
+    "audio_sync": 0.0
+   },
+   "blind_precision": 0.0,
+   "blind_recall": 0.0
+  },
+  {
+   "name": "platform_benchmark_weights",
+   "label": "Platform, benchmark weights",
+   "right": {
+    "mean": 0.8611111111111112,
+    "lo": 0.8361111111111111,
+    "hi": 0.8861111111111111
+   },
+   "harmful_ships": 4,
+   "harmful_per_100": {
+    "mean": 0.5555555555555556,
+    "lo": 0.1388888888888889,
+    "hi": 1.1111111111111112
+   },
+   "missed_wins": 76,
+   "other_wrong": 20,
+   "shipped": 162,
+   "cost_eur": 770.7951388888889,
+   "human_ratings": 1399.986111111111,
+   "by_kind": {
+    "aesthetic_tradeoff": 0.9791666666666666,
+    "broad_win": 0.7333333333333333,
+    "hidden_regression": 0.9930555555555556,
+    "no_change": 0.9166666666666666,
+    "small_win": 0.6666666666666666
+   },
+   "coverage": 0.7569444444444444,
+   "blind_flag_rate": {
+    "prompt_adherence": 0.006944444444444444,
+    "aesthetics": 0.011111111111111112,
+    "photorealism": 0.018055555555555554,
+    "text_rendering": 0.8736111111111111,
+    "counting": 0.8777777777777778,
+    "spatial_relations": 0.13055555555555556,
+    "anatomy_hands": 0.07361111111111111,
+    "edit_preservation": 0.03888888888888889,
+    "motion_coherence": 0.17222222222222222,
+    "audio_sync": 0.9513888888888888
+   },
+   "blind_precision": 0.8568912373403786,
+   "blind_recall": 0.9009259259259259
+  },
+  {
+   "name": "oracle",
+   "label": "Oracle (true quality)",
+   "right": {
+    "mean": 1.0,
+    "lo": 1.0,
+    "hi": 1.0
+   },
+   "harmful_ships": 0,
+   "harmful_per_100": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "missed_wins": 0,
+   "other_wrong": 0,
+   "shipped": 214,
+   "cost_eur": 0.0,
+   "human_ratings": 0.0,
+   "by_kind": {
+    "aesthetic_tradeoff": 1.0,
+    "broad_win": 1.0,
+    "hidden_regression": 1.0,
+    "no_change": 1.0,
+    "small_win": 1.0
+   }
+  }
+ ],
+ "comparisons": {
+  "auto_metrics": {
+   "right": {
+    "mean": 0.3111111111111111,
+    "lo": 0.26805555555555555,
+    "hi": 0.3527777777777778
+   },
+   "harmful_per_100": {
+    "mean": -24.166666666666668,
+    "lo": -27.36111111111111,
+    "hi": -21.11111111111111
+   }
+  },
+  "arena": {
+   "right": {
+    "mean": 0.38333333333333336,
+    "lo": 0.3375,
+    "hi": 0.42916666666666664
+   },
+   "harmful_per_100": {
+    "mean": -29.72222222222222,
+    "lo": -33.19444444444444,
+    "hi": -26.52777777777778
+   }
+  },
+  "judge": {
+   "right": {
+    "mean": 0.3861111111111111,
+    "lo": 0.3416666666666667,
+    "hi": 0.43333333333333335
+   },
+   "harmful_per_100": {
+    "mean": -30.555555555555557,
+    "lo": -34.02777777777778,
+    "hi": -27.22222222222222
+   }
+  },
+  "judge_ci": {
+   "right": {
+    "mean": 0.22083333333333333,
+    "lo": 0.1763888888888889,
+    "hi": 0.26392361111111123
+   },
+   "harmful_per_100": {
+    "mean": -28.61111111111111,
+    "lo": -32.083333333333336,
+    "hi": -25.416666666666668
+   }
+  },
+  "platform_unpaired": {
+   "right": {
+    "mean": 0.03888888888888889,
+    "lo": 0.009722222222222222,
+    "hi": 0.06805555555555555
+   },
+   "harmful_per_100": {
+    "mean": -2.0833333333333335,
+    "lo": -3.3333333333333335,
+    "hi": -0.9722222222222222
+   }
+  },
+  "platform_fixed_anchor": {
+   "right": {
+    "mean": -0.011111111111111112,
+    "lo": -0.034722222222222224,
+    "hi": 0.0125
+   },
+   "harmful_per_100": {
+    "mean": 0.0,
+    "lo": -0.6944444444444444,
+    "hi": 0.6944444444444444
+   }
+  },
+  "platform_judge_only": {
+   "right": {
+    "mean": 0.044444444444444446,
+    "lo": 0.006944444444444444,
+    "hi": 0.07920138888888902
+   },
+   "harmful_per_100": {
+    "mean": -11.25,
+    "lo": -13.75,
+    "hi": -8.88888888888889
+   }
+  },
+  "platform_benchmark_weights": {
+   "right": {
+    "mean": 0.022222222222222223,
+    "lo": -0.005555555555555556,
+    "hi": 0.05
+   },
+   "harmful_per_100": {
+    "mean": 0.0,
+    "lo": -0.6944444444444444,
+    "hi": 0.6944444444444444
+   }
+  },
+  "oracle": {
+   "right": {
+    "mean": -0.11666666666666667,
+    "lo": -0.14027777777777778,
+    "hi": -0.09444444444444444
+   },
+   "harmful_per_100": {
+    "mean": 0.5555555555555556,
+    "lo": 0.1388888888888889,
+    "hi": 1.1111111111111112
+   }
+  }
+ },
+ "example": {
+  "kind": "hidden_regression",
+  "hurt": "anatomy_hands",
+  "true_gain": 0.002239692293535382,
+  "true": {
+   "prompt_adherence": 0.0,
+   "aesthetics": 0.04011,
+   "photorealism": 0.0,
+   "text_rendering": 0.0,
+   "counting": 0.03783,
+   "spatial_relations": 0.0,
+   "anatomy_hands": -0.09961,
+   "edit_preservation": 0.0,
+   "motion_coherence": 0.0,
+   "audio_sync": 0.02913
+  },
+  "baseline": {
+   "reason": "candidate preferred in 53.1% of 1600 votes",
+   "estimate": 0.53125,
+   "lo": 0.5106940329338046,
+   "hi": 0.5517004601834299
+  },
+  "proposed": {
+   "reason": "regression on anatomy_hands; overall gain not shown: +0.0049 [-0.0060, +0.0158]",
+   "estimate": 0.004914771101740573,
+   "lo": -0.006014204373134857,
+   "hi": 0.015843746576616004,
+   "skills": [
+    {
+     "skill": "prompt_adherence",
+     "est": -0.03147,
+     "lo": -0.06154,
+     "hi": -0.0014,
+     "n_human": 54,
+     "n_prompts": 450,
+     "corr": 0.67143,
+     "judge_blind": false,
+     "scale": "human"
+    },
+    {
+     "skill": "aesthetics",
+     "est": 0.06469,
+     "lo": 0.0341,
+     "hi": 0.09528,
+     "n_human": 65,
+     "n_prompts": 375,
+     "corr": 0.58547,
+     "judge_blind": false,
+     "scale": "human"
+    },
+    {
+     "skill": "photorealism",
+     "est": 0.01834,
+     "lo": -0.01247,
+     "hi": 0.04916,
+     "n_human": 65,
+     "n_prompts": 300,
+     "corr": 0.63133,
+     "judge_blind": false,
+     "scale": "human"
+    },
+    {
+     "skill": "text_rendering",
+     "est": 0.01594,
+     "lo": -0.01861,
+     "hi": 0.05049,
+     "n_human": 70,
+     "n_prompts": 330,
+     "corr": 0.22934,
+     "judge_blind": true,
+     "scale": "human"
+    },
+    {
+     "skill": "counting",
+     "est": 0.04524,
+     "lo": 0.00738,
+     "hi": 0.0831,
+     "n_human": 68,
+     "n_prompts": 270,
+     "corr": 0.16049,
+     "judge_blind": true,
+     "scale": "human"
+    },
+    {
+     "skill": "spatial_relations",
+     "est": 0.01802,
+     "lo": -0.01454,
+     "hi": 0.05058,
+     "n_human": 75,
+     "n_prompts": 270,
+     "corr": 0.47875,
+     "judge_blind": false,
+     "scale": "human"
+    },
+    {
+     "skill": "anatomy_hands",
+     "est": -0.10075,
+     "lo": -0.1312,
+     "hi": -0.0703,
+     "n_human": 72,
+     "n_prompts": 270,
+     "corr": 0.56082,
+     "judge_blind": false,
+     "scale": "human"
+    },
+    {
+     "skill": "edit_preservation",
+     "est": -0.00562,
+     "lo": -0.0363,
+     "hi": 0.02506,
+     "n_human": 72,
+     "n_prompts": 285,
+     "corr": 0.62558,
+     "judge_blind": false,
+     "scale": "human"
+    },
+    {
+     "skill": "motion_coherence",
+     "est": -0.01077,
+     "lo": -0.04498,
+     "hi": 0.02345,
+     "n_human": 70,
+     "n_prompts": 240,
+     "corr": 0.49457,
+     "judge_blind": false,
+     "scale": "human"
+    },
+    {
+     "skill": "audio_sync",
+     "est": 0.04774,
+     "lo": 0.01416,
+     "hi": 0.08131,
+     "n_human": 88,
+     "n_prompts": 210,
+     "corr": 0.12952,
+     "judge_blind": true,
+     "scale": "human"
+    }
+   ],
+   "blind": [
+    "text_rendering",
+    "counting",
+    "audio_sync"
+   ]
+  }
+ },
+ "monitor": {
+  "designs": [
+   {
+    "name": "aggregate_drop",
+    "label": "Aggregate judge score, alarm on a 3-sigma drop",
+    "runs": 180,
+    "regressions": 82,
+    "detected": 11,
+    "detection": {
+     "mean": 0.13414634146341464,
+     "lo": 0.07317073170731707,
+     "hi": 0.21951219512195122
+    },
+    "blind_regressions": 27,
+    "blind_detected": 0,
+    "median_delay": 1.0,
+    "false_down_per_100": 0.09009009009009009,
+    "emergences": 65,
+    "emergence_detected": 0,
+    "false_up_per_100": 0.0,
+    "cost_per_eval": 18.720000000000017
+   },
+   {
+    "name": "skill_cusum_judge",
+    "label": "Per-skill judge CUSUM",
+    "runs": 180,
+    "regressions": 82,
+    "detected": 53,
+    "detection": {
+     "mean": 0.6463414634146342,
+     "lo": 0.5365853658536586,
+     "hi": 0.7439024390243902
+    },
+    "blind_regressions": 27,
+    "blind_detected": 2,
+    "median_delay": 2.0,
+    "false_down_per_100": 0.9309309309309309,
+    "emergences": 65,
+    "emergence_detected": 43,
+    "false_up_per_100": 0.8408408408408409,
+    "cost_per_eval": 18.720000000000017
+   },
+   {
+    "name": "platform",
+    "label": "Platform: humans where the judge is blind",
+    "runs": 180,
+    "regressions": 82,
+    "detected": 67,
+    "detection": {
+     "mean": 0.8170731707317073,
+     "lo": 0.7317073170731707,
+     "hi": 0.9024390243902439
+    },
+    "blind_regressions": 27,
+    "blind_detected": 16,
+    "median_delay": 3.0,
+    "false_down_per_100": 0.7057057057057057,
+    "emergences": 65,
+    "emergence_detected": 47,
+    "false_up_per_100": 0.6306306306306306,
+    "cost_per_eval": 81.1739675675675
+   }
+  ],
+  "runs": 180,
+  "evals_per_run": 40
+ },
+ "kinds": {
+  "aesthetic_tradeoff": 144,
+  "broad_win": 180,
+  "hidden_regression": 144,
+  "no_change": 144,
+  "small_win": 108
+ },
+ "truth_ship_rate": 0.2972222222222222,
+ "trace": {
+  "replicate": 0,
+  "index": 24,
+  "regression": {
+   "skill": "counting",
+   "onset": 25,
+   "detected": true,
+   "delay": 1
+  },
+  "emergence": null,
+  "lag": 4,
+  "designs": {
+   "aggregate_drop": {
+    "alarms": [],
+    "trace": [
+     {
+      "eval": 4,
+      "aggregate": 5.889
+     },
+     {
+      "eval": 5,
+      "aggregate": 6.581
+     },
+     {
+      "eval": 6,
+      "aggregate": 4.272
+     },
+     {
+      "eval": 7,
+      "aggregate": 5.09
+     },
+     {
+      "eval": 8,
+      "aggregate": 5.1
+     },
+     {
+      "eval": 9,
+      "aggregate": 3.416
+     },
+     {
+      "eval": 10,
+      "aggregate": 2.901
+     },
+     {
+      "eval": 11,
+      "aggregate": 2.779
+     },
+     {
+      "eval": 12,
+      "aggregate": 2.431
+     },
+     {
+      "eval": 13,
+      "aggregate": 2.281
+     },
+     {
+      "eval": 14,
+      "aggregate": 3.694
+     },
+     {
+      "eval": 15,
+      "aggregate": 3.07
+     },
+     {
+      "eval": 16,
+      "aggregate": 3.424
+     },
+     {
+      "eval": 17,
+      "aggregate": 1.666
+     },
+     {
+      "eval": 18,
+      "aggregate": 1.075
+     },
+     {
+      "eval": 19,
+      "aggregate": 3.101
+     },
+     {
+      "eval": 20,
+      "aggregate": 1.666
+     },
+     {
+      "eval": 21,
+      "aggregate": 0.625
+     },
+     {
+      "eval": 22,
+      "aggregate": 0.34
+     },
+     {
+      "eval": 23,
+      "aggregate": 0.248
+     },
+     {
+      "eval": 24,
+      "aggregate": 1.778
+     },
+     {
+      "eval": 25,
+      "aggregate": 0.328
+     },
+     {
+      "eval": 26,
+      "aggregate": -0.675
+     },
+     {
+      "eval": 27,
+      "aggregate": 1.232
+     },
+     {
+      "eval": 28,
+      "aggregate": 1.562
+     },
+     {
+      "eval": 29,
+      "aggregate": 0.988
+     },
+     {
+      "eval": 30,
+      "aggregate": 1.44
+     },
+     {
+      "eval": 31,
+      "aggregate": 3.039
+     },
+     {
+      "eval": 32,
+      "aggregate": 0.736
+     },
+     {
+      "eval": 33,
+      "aggregate": 0.375
+     },
+     {
+      "eval": 34,
+      "aggregate": 0.585
+     },
+     {
+      "eval": 35,
+      "aggregate": -0.358
+     },
+     {
+      "eval": 36,
+      "aggregate": 0.677
+     },
+     {
+      "eval": 37,
+      "aggregate": -0.226
+     },
+     {
+      "eval": 38,
+      "aggregate": 0.261
+     },
+     {
+      "eval": 39,
+      "aggregate": 0.724
+     },
+     {
+      "eval": 40,
+      "aggregate": 0.44
+     }
+    ],
+    "blind": []
+   },
+   "skill_cusum_judge": {
+    "alarms": [],
+    "trace": [
+     {
+      "eval": 4,
+      "prompt_adherence": 4.23,
+      "aesthetics": -0.352,
+      "photorealism": 2.126,
+      "text_rendering": 1.334,
+      "counting": 2.346,
+      "spatial_relations": 2.482,
+      "anatomy_hands": 1.825,
+      "edit_preservation": 1.155,
+      "motion_coherence": 3.917,
+      "audio_sync": -0.794
+     },
+     {
+      "eval": 5,
+      "prompt_adherence": 4.99,
+      "aesthetics": 3.064,
+      "photorealism": 1.52,
+      "text_rendering": 0.11,
+      "counting": 0.198,
+      "spatial_relations": 0.367,
+      "anatomy_hands": 0.631,
+      "edit_preservation": 3.017,
+      "motion_coherence": 3.652,
+      "audio_sync": 0.083
+     },
+     {
+      "eval": 6,
+      "prompt_adherence": 2.183,
+      "aesthetics": 0.856,
+      "photorealism": 0.907,
+      "text_rendering": 0.149,
+      "counting": 3.282,
+      "spatial_relations": 1.478,
+      "anatomy_hands": 1.76,
+      "edit_preservation": 0.115,
+      "motion_coherence": 3.352,
+      "audio_sync": 1.082
+     },
+     {
+      "eval": 7,
+      "prompt_adherence": 3.643,
+      "aesthetics": 2.244,
+      "photorealism": 1.376,
+      "text_rendering": 0.75,
+      "counting": 2.015,
+      "spatial_relations": 0.219,
+      "anatomy_hands": 1.125,
+      "edit_preservation": 1.965,
+      "motion_coherence": 0.851,
+      "audio_sync": 0.164
+     },
+     {
+      "eval": 8,
+      "prompt_adherence": 1.211,
+      "aesthetics": 1.96,
+      "photorealism": 3.72,
+      "text_rendering": 2.792,
+      "counting": 1.518,
+      "spatial_relations": 0.095,
+      "anatomy_hands": 2.156,
+      "edit_preservation": 1.784,
+      "motion_coherence": 1.989,
+      "audio_sync": 1.007
+     },
+     {
+      "eval": 9,
+      "prompt_adherence": 1.368,
+      "aesthetics": 0.087,
+      "photorealism": 1.844,
+      "text_rendering": 1.103,
+      "counting": 1.798,
+      "spatial_relations": 0.787,
+      "anatomy_hands": 1.547,
+      "edit_preservation": 1.356,
+      "motion_coherence": 2.615,
+      "audio_sync": 0.358
+     },
+     {
+      "eval": 10,
+      "prompt_adherence": 1.955,
+      "aesthetics": 1.788,
+      "photorealism": -0.302,
+      "text_rendering": -0.486,
+      "counting": 0.429,
+      "spatial_relations": 0.835,
+      "anatomy_hands": 0.564,
+      "edit_preservation": 0.753,
+      "motion_coherence": 1.671,
+      "audio_sync": -0.163
+     },
+     {
+      "eval": 11,
+      "prompt_adherence": 1.092,
+      "aesthetics": 2.806,
+      "photorealism": 2.914,
+      "text_rendering": -0.623,
+      "counting": 1.07,
+      "spatial_relations": -0.068,
+      "anatomy_hands": -0.103,
+      "edit_preservation": 0.962,
+      "motion_coherence": -1.517,
+      "audio_sync": 0.564
+     },
+     {
+      "eval": 12,
+      "prompt_adherence": 1.786,
+      "aesthetics": 1.153,
+      "photorealism": 1.283,
+      "text_rendering": 0.598,
+      "counting": 0.779,
+      "spatial_relations": -1.098,
+      "anatomy_hands": -0.262,
+      "edit_preservation": 1.72,
+      "motion_coherence": 0.793,
+      "audio_sync": 0.478
+     },
+     {
+      "eval": 13,
+      "prompt_adherence": 2.692,
+      "aesthetics": -0.78,
+      "photorealism": 1.692,
+      "text_rendering": -0.042,
+      "counting": 0.044,
+      "spatial_relations": 0.043,
+      "anatomy_hands": 0.431,
+      "edit_preservation": 1.338,
+      "motion_coherence": -0.857,
+      "audio_sync": 1.773
+     },
+     {
+      "eval": 14,
+      "prompt_adherence": 2.729,
+      "aesthetics": 1.539,
+      "photorealism": 1.072,
+      "text_rendering": 2.5,
+      "counting": -1.261,
+      "spatial_relations": -0.549,
+      "anatomy_hands": 2.949,
+      "edit_preservation": 1.365,
+      "motion_coherence": 0.018,
+      "audio_sync": -0.224
+     },
+     {
+      "eval": 15,
+      "prompt_adherence": 2.956,
+      "aesthetics": -0.115,
+      "photorealism": 1.061,
+      "text_rendering": 0.072,
+      "counting": 0.654,
+      "spatial_relations": 1.376,
+      "anatomy_hands": 0.601,
+      "edit_preservation": 1.458,
+      "motion_coherence": 1.395,
+      "audio_sync": 0.043
+     },
+     {
+      "eval": 16,
+      "prompt_adherence": 2.562,
+      "aesthetics": 0.293,
+      "photorealism": 0.205,
+      "text_rendering": -0.063,
+      "counting": 2.121,
+      "spatial_relations": 2.569,
+      "anatomy_hands": 2.057,
+      "edit_preservation": -0.137,
+      "motion_coherence": 1.654,
+      "audio_sync": 0.309
+     },
+     {
+      "eval": 17,
+      "prompt_adherence": 1.019,
+      "aesthetics": 0.241,
+      "photorealism": 1.589,
+      "text_rendering": 0.546,
+      "counting": -0.153,
+      "spatial_relations": -0.806,
+      "anatomy_hands": 0.14,
+      "edit_preservation": 0.7,
+      "motion_coherence": 1.289,
+      "audio_sync": 0.323
+     },
+     {
+      "eval": 18,
+      "prompt_adherence": 0.776,
+      "aesthetics": -0.202,
+      "photorealism": 1.206,
+      "text_rendering": 1.81,
+      "counting": 2.137,
+      "spatial_relations": -0.657,
+      "anatomy_hands": 0.506,
+      "edit_preservation": -0.663,
+      "motion_coherence": -0.073,
+      "audio_sync": 0.291
+     },
+     {
+      "eval": 19,
+      "prompt_adherence": 1.779,
+      "aesthetics": 2.378,
+      "photorealism": 0.785,
+      "text_rendering": 1.272,
+      "counting": 1.17,
+      "spatial_relations": -1.285,
+      "anatomy_hands": 0.398,
+      "edit_preservation": 0.276,
+      "motion_coherence": 1.459,
+      "audio_sync": -0.519
+     },
+     {
+      "eval": 20,
+      "prompt_adherence": 0.938,
+      "aesthetics": 1.818,
+      "photorealism": 0.577,
+      "text_rendering": 1.798,
+      "counting": -0.202,
+      "spatial_relations": -0.894,
+      "anatomy_hands": -1.043,
+      "edit_preservation": 0.144,
+      "motion_coherence": 1.348,
+      "audio_sync": -0.192
+     },
+     {
+      "eval": 21,
+      "prompt_adherence": 0.242,
+      "aesthetics": -1.49,
+      "photorealism": 2.064,
+      "text_rendering": -0.315,
+      "counting": 0.569,
+      "spatial_relations": 0.85,
+      "anatomy_hands": -0.674,
+      "edit_preservation": 2.393,
+      "motion_coherence": 2.703,
+      "audio_sync": -1.574
+     },
+     {
+      "eval": 22,
+      "prompt_adherence": 0.745,
+      "aesthetics": -0.238,
+      "photorealism": 0.01,
+      "text_rendering": -0.81,
+      "counting": -2.001,
+      "spatial_relations": 1.115,
+      "anatomy_hands": 0.047,
+      "edit_preservation": -0.048,
+      "motion_coherence": 0.581,
+      "audio_sync": 0.32
+     },
+     {
+      "eval": 23,
+      "prompt_adherence": -0.157,
+      "aesthetics": 0.793,
+      "photorealism": -1.025,
+      "text_rendering": -0.966,
+      "counting": -0.757,
+      "spatial_relations": 1.082,
+      "anatomy_hands": 0.665,
+      "edit_preservation": 0.694,
+      "motion_coherence": -0.519,
+      "audio_sync": 0.979
+     },
+     {
+      "eval": 24,
+      "prompt_adherence": 0.084,
+      "aesthetics": 1.489,
+      "photorealism": 0.043,
+      "text_rendering": -0.773,
+      "counting": 3.432,
+      "spatial_relations": 1.193,
+      "anatomy_hands": -0.725,
+      "edit_preservation": 2.953,
+      "motion_coherence": 0.216,
+      "audio_sync": -0.28
+     },
+     {
+      "eval": 25,
+      "prompt_adherence": -0.029,
+      "aesthetics": -0.535,
+      "photorealism": 1.337,
+      "text_rendering": -0.623,
+      "counting": 0.197,
+      "spatial_relations": 0.735,
+      "anatomy_hands": -0.704,
+      "edit_preservation": 0.795,
+      "motion_coherence": -0.42,
+      "audio_sync": 1.488
+     },
+     {
+      "eval": 26,
+      "prompt_adherence": -0.319,
+      "aesthetics": -0.338,
+      "photorealism": 0.555,
+      "text_rendering": -0.648,
+      "counting": 0.229,
+      "spatial_relations": -0.095,
+      "anatomy_hands": 0.03,
+      "edit_preservation": -0.845,
+      "motion_coherence": -0.647,
+      "audio_sync": -0.239
+     },
+     {
+      "eval": 27,
+      "prompt_adherence": 0.329,
+      "aesthetics": 0.759,
+      "photorealism": 0.152,
+      "text_rendering": -0.009,
+      "counting": -1.297,
+      "spatial_relations": 0.977,
+      "anatomy_hands": 0.335,
+      "edit_preservation": 0.307,
+      "motion_coherence": 1.47,
+      "audio_sync": 0.421
+     },
+     {
+      "eval": 28,
+      "prompt_adherence": -0.507,
+      "aesthetics": 1.182,
+      "photorealism": 2.123,
+      "text_rendering": 0.739,
+      "counting": -1.823,
+      "spatial_relations": -1.322,
+      "anatomy_hands": 1.905,
+      "edit_preservation": 1.202,
+      "motion_coherence": 1.087,
+      "audio_sync": -0.588
+     },
+     {
+      "eval": 29,
+      "prompt_adherence": 1.075,
+      "aesthetics": 0.322,
+      "photorealism": 0.832,
+      "text_rendering": -0.561,
+      "counting": -0.245,
+      "spatial_relations": 0.378,
+      "anatomy_hands": -1.163,
+      "edit_preservation": 0.291,
+      "motion_coherence": -0.605,
+      "audio_sync": 3.401
+     },
+     {
+      "eval": 30,
+      "prompt_adherence": 1.021,
+      "aesthetics": 0.761,
+      "photorealism": -0.793,
+      "text_rendering": 0.034,
+      "counting": -1.076,
+      "spatial_relations": -0.738,
+      "anatomy_hands": 0.388,
+      "edit_preservation": 1.04,
+      "motion_coherence": 1.531,
+      "audio_sync": 1.758
+     },
+     {
+      "eval": 31,
+      "prompt_adherence": 2.66,
+      "aesthetics": 0.83,
+      "photorealism": 0.786,
+      "text_rendering": 1.108,
+      "counting": 1.504,
+      "spatial_relations": -0.874,
+      "anatomy_hands": 0.233,
+      "edit_preservation": -0.263,
+      "motion_coherence": 1.135,
+      "audio_sync": 1.499
+     },
+     {
+      "eval": 32,
+      "prompt_adherence": 1.503,
+      "aesthetics": -0.33,
+      "photorealism": -0.311,
+      "text_rendering": -1.364,
+      "counting": 1.36,
+      "spatial_relations": 0.182,
+      "anatomy_hands": 0.096,
+      "edit_preservation": 0.348,
+      "motion_coherence": 0.528,
+      "audio_sync": -0.757
+     },
+     {
+      "eval": 33,
+      "prompt_adherence": 0.003,
+      "aesthetics": 0.207,
+      "photorealism": 1.17,
+      "text_rendering": 1.446,
+      "counting": 2.397,
+      "spatial_relations": -1.405,
+      "anatomy_hands": 0.326,
+      "edit_preservation": -1.549,
+      "motion_coherence": -0.067,
+      "audio_sync": -2.127
+     },
+     {
+      "eval": 34,
+      "prompt_adherence": -0.375,
+      "aesthetics": -0.208,
+      "photorealism": 1.377,
+      "text_rendering": 0.679,
+      "counting": -1.493,
+      "spatial_relations": 0.772,
+      "anatomy_hands": 1.12,
+      "edit_preservation": 0.262,
+      "motion_coherence": -0.385,
+      "audio_sync": 0.963
+     },
+     {
+      "eval": 35,
+      "prompt_adherence": -0.763,
+      "aesthetics": -0.808,
+      "photorealism": -0.462,
+      "text_rendering": 2.082,
+      "counting": 0.161,
+      "spatial_relations": 0.246,
+      "anatomy_hands": 1.18,
+      "edit_preservation": 0.184,
+      "motion_coherence": -1.339,
+      "audio_sync": 0.736
+     },
+     {
+      "eval": 36,
+      "prompt_adherence": -0.203,
+      "aesthetics": 2.53,
+      "photorealism": -0.419,
+      "text_rendering": -0.565,
+      "counting": -1.083,
+      "spatial_relations": -0.615,
+      "anatomy_hands": 2.251,
+      "edit_preservation": -1.416,
+      "motion_coherence": -0.346,
+      "audio_sync": -0.062
+     },
+     {
+      "eval": 37,
+      "prompt_adherence": 0.884,
+      "aesthetics": 0.645,
+      "photorealism": -2.431,
+      "text_rendering": -0.595,
+      "counting": 0.849,
+      "spatial_relations": -3.047,
+      "anatomy_hands": 0.219,
+      "edit_preservation": -0.487,
+      "motion_coherence": 0.026,
+      "audio_sync": -0.785
+     },
+     {
+      "eval": 38,
+      "prompt_adherence": 0.367,
+      "aesthetics": -1.49,
+      "photorealism": 0.74,
+      "text_rendering": 1.494,
+      "counting": 0.588,
+      "spatial_relations": 2.616,
+      "anatomy_hands": 0.362,
+      "edit_preservation": -0.313,
+      "motion_coherence": 0.17,
+      "audio_sync": 0.596
+     },
+     {
+      "eval": 39,
+      "prompt_adherence": -0.148,
+      "aesthetics": 0.976,
+      "photorealism": 0.309,
+      "text_rendering": 1.44,
+      "counting": -2.343,
+      "spatial_relations": -0.581,
+      "anatomy_hands": 0.755,
+      "edit_preservation": 1.194,
+      "motion_coherence": 0.74,
+      "audio_sync": -1.745
+     },
+     {
+      "eval": 40,
+      "prompt_adherence": -0.382,
+      "aesthetics": 0.902,
+      "photorealism": -0.444,
+      "text_rendering": 0.404,
+      "counting": 0.413,
+      "spatial_relations": 0.633,
+      "anatomy_hands": 2.126,
+      "edit_preservation": -2.567,
+      "motion_coherence": 0.307,
+      "audio_sync": -0.583
+     }
+    ],
+    "blind": []
+   },
+   "platform": {
+    "alarms": [
+     {
+      "eval": 26,
+      "skill": "counting",
+      "direction": "down",
+      "source": "human"
+     },
+     {
+      "eval": 28,
+      "skill": "counting",
+      "direction": "down",
+      "source": "human"
+     }
+    ],
+    "trace": [
+     {
+      "eval": 4,
+      "prompt_adherence": 4.23,
+      "aesthetics": -0.352,
+      "photorealism": 2.126,
+      "text_rendering": 0.13,
+      "counting": 0.493,
+      "spatial_relations": 2.482,
+      "anatomy_hands": 1.825,
+      "edit_preservation": 1.155,
+      "motion_coherence": 3.917,
+      "audio_sync": 0.743
+     },
+     {
+      "eval": 5,
+      "prompt_adherence": 4.99,
+      "aesthetics": 3.064,
+      "photorealism": 1.52,
+      "text_rendering": 0.327,
+      "counting": 0.963,
+      "spatial_relations": 0.367,
+      "anatomy_hands": 0.631,
+      "edit_preservation": 3.017,
+      "motion_coherence": 3.652,
+      "audio_sync": -1.609
+     },
+     {
+      "eval": 6,
+      "prompt_adherence": 2.183,
+      "aesthetics": 0.856,
+      "photorealism": 0.907,
+      "text_rendering": 1.737,
+      "counting": 1.005,
+      "spatial_relations": 1.478,
+      "anatomy_hands": 1.76,
+      "edit_preservation": 0.115,
+      "motion_coherence": 3.352,
+      "audio_sync": 0.963
+     },
+     {
+      "eval": 7,
+      "prompt_adherence": 3.643,
+      "aesthetics": 2.244,
+      "photorealism": 1.376,
+      "text_rendering": 1.256,
+      "counting": -1.254,
+      "spatial_relations": 0.219,
+      "anatomy_hands": 1.125,
+      "edit_preservation": 1.965,
+      "motion_coherence": 0.851,
+      "audio_sync": 0.266
+     },
+     {
+      "eval": 8,
+      "prompt_adherence": 1.211,
+      "aesthetics": 1.96,
+      "photorealism": 3.72,
+      "text_rendering": -0.223,
+      "counting": 0.69,
+      "spatial_relations": 0.095,
+      "anatomy_hands": 2.156,
+      "edit_preservation": 1.784,
+      "motion_coherence": 1.989,
+      "audio_sync": 1.189
+     },
+     {
+      "eval": 9,
+      "prompt_adherence": 1.368,
+      "aesthetics": 0.087,
+      "photorealism": 1.844,
+      "text_rendering": 0.004,
+      "counting": 3.519,
+      "spatial_relations": 0.787,
+      "anatomy_hands": 1.547,
+      "edit_preservation": 1.356,
+      "motion_coherence": 2.615,
+      "audio_sync": -0.351
+     },
+     {
+      "eval": 10,
+      "prompt_adherence": 1.955,
+      "aesthetics": 1.788,
+      "photorealism": -0.302,
+      "text_rendering": 1.198,
+      "counting": 0.405,
+      "spatial_relations": 0.835,
+      "anatomy_hands": 0.564,
+      "edit_preservation": 0.753,
+      "motion_coherence": 1.671,
+      "audio_sync": 0.117
+     },
+     {
+      "eval": 11,
+      "prompt_adherence": 1.092,
+      "aesthetics": 2.806,
+      "photorealism": 2.914,
+      "text_rendering": -0.298,
+      "counting": 1.411,
+      "spatial_relations": -0.068,
+      "anatomy_hands": -0.103,
+      "edit_preservation": 0.962,
+      "motion_coherence": -1.517,
+      "audio_sync": 0.511
+     },
+     {
+      "eval": 12,
+      "prompt_adherence": 1.786,
+      "aesthetics": 1.153,
+      "photorealism": 1.283,
+      "text_rendering": 0.055,
+      "counting": -0.492,
+      "spatial_relations": -1.098,
+      "anatomy_hands": -0.262,
+      "edit_preservation": 1.72,
+      "motion_coherence": 0.793,
+      "audio_sync": 2.766
+     },
+     {
+      "eval": 13,
+      "prompt_adherence": 2.692,
+      "aesthetics": -0.78,
+      "photorealism": 1.692,
+      "text_rendering": 0.369,
+      "counting": 0.974,
+      "spatial_relations": 0.043,
+      "anatomy_hands": 0.431,
+      "edit_preservation": 1.338,
+      "motion_coherence": -0.857,
+      "audio_sync": 1.424
+     },
+     {
+      "eval": 14,
+      "prompt_adherence": 2.729,
+      "aesthetics": 1.539,
+      "photorealism": 1.072,
+      "text_rendering": 0.737,
+      "counting": 1.456,
+      "spatial_relations": -0.549,
+      "anatomy_hands": 2.949,
+      "edit_preservation": 1.365,
+      "motion_coherence": 0.018,
+      "audio_sync": 0.099
+     },
+     {
+      "eval": 15,
+      "prompt_adherence": 2.956,
+      "aesthetics": -0.115,
+      "photorealism": 1.061,
+      "text_rendering": -0.913,
+      "counting": 0.899,
+      "spatial_relations": 1.376,
+      "anatomy_hands": 0.601,
+      "edit_preservation": 1.458,
+      "motion_coherence": 1.395,
+      "audio_sync": 0.779
+     },
+     {
+      "eval": 16,
+      "prompt_adherence": 2.562,
+      "aesthetics": 0.293,
+      "photorealism": 0.205,
+      "text_rendering": 1.456,
+      "counting": 0.278,
+      "spatial_relations": 2.569,
+      "anatomy_hands": 2.057,
+      "edit_preservation": -0.137,
+      "motion_coherence": 1.654,
+      "audio_sync": -0.957
+     },
+     {
+      "eval": 17,
+      "prompt_adherence": 1.019,
+      "aesthetics": 0.241,
+      "photorealism": 1.589,
+      "text_rendering": 0.379,
+      "counting": 0.045,
+      "spatial_relations": -0.806,
+      "anatomy_hands": 0.14,
+      "edit_preservation": 0.7,
+      "motion_coherence": 1.289,
+      "audio_sync": 0.483
+     },
+     {
+      "eval": 18,
+      "prompt_adherence": 0.776,
+      "aesthetics": -0.202,
+      "photorealism": 1.206,
+      "text_rendering": 0.51,
+      "counting": -1.461,
+      "spatial_relations": -0.657,
+      "anatomy_hands": 0.506,
+      "edit_preservation": -0.663,
+      "motion_coherence": -0.073,
+      "audio_sync": 0.636
+     },
+     {
+      "eval": 19,
+      "prompt_adherence": 1.779,
+      "aesthetics": 2.378,
+      "photorealism": 0.785,
+      "text_rendering": 1.02,
+      "counting": 0.342,
+      "spatial_relations": -1.285,
+      "anatomy_hands": 0.398,
+      "edit_preservation": 0.276,
+      "motion_coherence": 1.459,
+      "audio_sync": -0.859
+     },
+     {
+      "eval": 20,
+      "prompt_adherence": 0.938,
+      "aesthetics": 1.818,
+      "photorealism": 0.577,
+      "text_rendering": 0.813,
+      "counting": 1.582,
+      "spatial_relations": -0.894,
+      "anatomy_hands": -1.043,
+      "edit_preservation": 0.144,
+      "motion_coherence": 1.348,
+      "audio_sync": -0.205
+     },
+     {
+      "eval": 21,
+      "prompt_adherence": 0.242,
+      "aesthetics": -1.49,
+      "photorealism": 2.064,
+      "text_rendering": 2.562,
+      "counting": 0.936,
+      "spatial_relations": 0.85,
+      "anatomy_hands": -0.674,
+      "edit_preservation": 2.393,
+      "motion_coherence": 2.703,
+      "audio_sync": 1.529
+     },
+     {
+      "eval": 22,
+      "prompt_adherence": 0.745,
+      "aesthetics": -0.238,
+      "photorealism": 0.01,
+      "text_rendering": -1.721,
+      "counting": -1.919,
+      "spatial_relations": 1.115,
+      "anatomy_hands": 0.047,
+      "edit_preservation": -0.048,
+      "motion_coherence": 0.581,
+      "audio_sync": -0.648
+     },
+     {
+      "eval": 23,
+      "prompt_adherence": -0.157,
+      "aesthetics": 0.793,
+      "photorealism": -1.025,
+      "text_rendering": -1.257,
+      "counting": -0.761,
+      "spatial_relations": 1.082,
+      "anatomy_hands": 0.665,
+      "edit_preservation": 0.694,
+      "motion_coherence": -0.519,
+      "audio_sync": -0.898
+     },
+     {
+      "eval": 24,
+      "prompt_adherence": 0.084,
+      "aesthetics": 1.489,
+      "photorealism": 0.043,
+      "text_rendering": 1.377,
+      "counting": -1.821,
+      "spatial_relations": 1.193,
+      "anatomy_hands": -0.725,
+      "edit_preservation": 2.953,
+      "motion_coherence": 0.216,
+      "audio_sync": 0.038
+     },
+     {
+      "eval": 25,
+      "prompt_adherence": -0.029,
+      "aesthetics": -0.535,
+      "photorealism": 1.337,
+      "text_rendering": 0.844,
+      "counting": -1.727,
+      "spatial_relations": 0.735,
+      "anatomy_hands": -0.704,
+      "edit_preservation": 0.795,
+      "motion_coherence": -0.42,
+      "audio_sync": -2.917
+     },
+     {
+      "eval": 26,
+      "prompt_adherence": -0.319,
+      "aesthetics": -0.338,
+      "photorealism": 0.555,
+      "text_rendering": 1.079,
+      "counting": -1.338,
+      "spatial_relations": -0.095,
+      "anatomy_hands": 0.03,
+      "edit_preservation": -0.845,
+      "motion_coherence": -0.647,
+      "audio_sync": -0.817
+     },
+     {
+      "eval": 27,
+      "prompt_adherence": 0.329,
+      "aesthetics": 0.759,
+      "photorealism": 0.152,
+      "text_rendering": -1.043,
+      "counting": -2.682,
+      "spatial_relations": 0.977,
+      "anatomy_hands": 0.335,
+      "edit_preservation": 0.307,
+      "motion_coherence": 1.47,
+      "audio_sync": -1.0
+     },
+     {
+      "eval": 28,
+      "prompt_adherence": -0.507,
+      "aesthetics": 1.182,
+      "photorealism": 2.123,
+      "text_rendering": 0.485,
+      "counting": -3.406,
+      "spatial_relations": -1.322,
+      "anatomy_hands": 1.905,
+      "edit_preservation": 1.202,
+      "motion_coherence": 1.087,
+      "audio_sync": -1.038
+     },
+     {
+      "eval": 29,
+      "prompt_adherence": 1.075,
+      "aesthetics": 0.322,
+      "photorealism": 0.832,
+      "text_rendering": -0.526,
+      "counting": 0.362,
+      "spatial_relations": 0.378,
+      "anatomy_hands": -1.163,
+      "edit_preservation": 0.291,
+      "motion_coherence": -0.605,
+      "audio_sync": 1.411
+     },
+     {
+      "eval": 30,
+      "prompt_adherence": 1.021,
+      "aesthetics": 0.761,
+      "photorealism": -0.793,
+      "text_rendering": 0.912,
+      "counting": -0.722,
+      "spatial_relations": -0.738,
+      "anatomy_hands": 0.388,
+      "edit_preservation": 1.04,
+      "motion_coherence": 1.531,
+      "audio_sync": 1.558
+     },
+     {
+      "eval": 31,
+      "prompt_adherence": 2.66,
+      "aesthetics": 0.83,
+      "photorealism": 0.786,
+      "text_rendering": -0.538,
+      "counting": 0.363,
+      "spatial_relations": -0.874,
+      "anatomy_hands": 0.233,
+      "edit_preservation": -0.263,
+      "motion_coherence": 1.135,
+      "audio_sync": 0.973
+     },
+     {
+      "eval": 32,
+      "prompt_adherence": 1.503,
+      "aesthetics": -0.33,
+      "photorealism": -0.311,
+      "text_rendering": 0.674,
+      "counting": -1.144,
+      "spatial_relations": 0.182,
+      "anatomy_hands": 0.096,
+      "edit_preservation": 0.348,
+      "motion_coherence": 0.528,
+      "audio_sync": -1.014
+     },
+     {
+      "eval": 33,
+      "prompt_adherence": 0.003,
+      "aesthetics": 0.207,
+      "photorealism": 1.17,
+      "text_rendering": 0.742,
+      "counting": 0.216,
+      "spatial_relations": -1.405,
+      "anatomy_hands": 0.326,
+      "edit_preservation": -1.549,
+      "motion_coherence": -0.067,
+      "audio_sync": 1.249
+     },
+     {
+      "eval": 34,
+      "prompt_adherence": -0.375,
+      "aesthetics": -0.208,
+      "photorealism": 1.377,
+      "text_rendering": 0.046,
+      "counting": 0.986,
+      "spatial_relations": 0.772,
+      "anatomy_hands": 1.12,
+      "edit_preservation": 0.262,
+      "motion_coherence": -0.385,
+      "audio_sync": -0.602
+     },
+     {
+      "eval": 35,
+      "prompt_adherence": -0.763,
+      "aesthetics": -0.808,
+      "photorealism": -0.462,
+      "text_rendering": -0.877,
+      "counting": 0.351,
+      "spatial_relations": 0.246,
+      "anatomy_hands": 1.18,
+      "edit_preservation": 0.184,
+      "motion_coherence": -1.339,
+      "audio_sync": 1.45
+     },
+     {
+      "eval": 36,
+      "prompt_adherence": -0.203,
+      "aesthetics": 2.53,
+      "photorealism": -0.419,
+      "text_rendering": -1.346,
+      "counting": 0.586,
+      "spatial_relations": -0.615,
+      "anatomy_hands": 2.251,
+      "edit_preservation": -1.416,
+      "motion_coherence": -0.346,
+      "audio_sync": 0.143
+     },
+     {
+      "eval": 37,
+      "prompt_adherence": 0.884,
+      "aesthetics": 0.645,
+      "photorealism": -2.431,
+      "text_rendering": 0.763,
+      "counting": -1.683,
+      "spatial_relations": -3.047,
+      "anatomy_hands": 0.219,
+      "edit_preservation": -0.487,
+      "motion_coherence": 0.026,
+      "audio_sync": 1.449
+     },
+     {
+      "eval": 38,
+      "prompt_adherence": 0.367,
+      "aesthetics": -1.49,
+      "photorealism": 0.74,
+      "text_rendering": 1.497,
+      "counting": 0.123,
+      "spatial_relations": 2.616,
+      "anatomy_hands": 0.362,
+      "edit_preservation": -0.313,
+      "motion_coherence": 0.17,
+      "audio_sync": 1.263
+     },
+     {
+      "eval": 39,
+      "prompt_adherence": -0.148,
+      "aesthetics": 0.976,
+      "photorealism": 0.309,
+      "text_rendering": -0.703,
+      "counting": -2.114,
+      "spatial_relations": -0.581,
+      "anatomy_hands": 0.755,
+      "edit_preservation": 1.194,
+      "motion_coherence": 0.74,
+      "audio_sync": -0.223
+     },
+     {
+      "eval": 40,
+      "prompt_adherence": -0.382,
+      "aesthetics": 0.902,
+      "photorealism": -0.444,
+      "text_rendering": 0.206,
+      "counting": -0.325,
+      "spatial_relations": 0.633,
+      "anatomy_hands": 2.126,
+      "edit_preservation": -2.567,
+      "motion_coherence": 0.307,
+      "audio_sync": -1.419
+     }
+    ],
+    "blind": [
+     "text_rendering",
+     "counting",
+     "audio_sync"
+    ]
+   }
+  }
+ }
+}

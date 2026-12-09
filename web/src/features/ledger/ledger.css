@@ -1,0 +1,31 @@
+.verdicts { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); margin-top: var(--space-5); }
+.verdict-card { background: var(--surface); border-radius: var(--radius-m); padding: var(--space-4) var(--space-5); border-left: 4px solid var(--c); display: grid; gap: var(--space-1); }
+.verdict-card.status-quo { --c: var(--status-quo); }
+.verdict-card.platform { --c: var(--platform); }
+.verdict-card .who { font-size: var(--size-1); color: var(--muted); }
+.verdict-card .call { font-size: var(--size-4); font-weight: 600; color: var(--c); }
+.verdict-card .why { font-size: var(--size-1); color: var(--ink-2); }
+.ledger { margin-top: var(--space-4); background: var(--surface); border-radius: var(--radius-m); padding: var(--space-2) 0; }
+.ledger ul { list-style: none; margin: 0; padding: 0; }
+.ledger-head, .ledger-row { display: grid; grid-template-columns: minmax(190px, 1fr) 3fr 110px; gap: var(--space-5); align-items: center; padding: var(--space-2) var(--space-5); }
+.ledger-head { color: var(--muted); font-size: var(--size-1); }
+.axis { position: relative; height: 1.2em; }
+.axis span { position: absolute; transform: translateX(-50%); }
+.ledger-row { border-top: 1px solid var(--rule); min-height: 42px; }
+.ledger-row:hover, .ledger-row:focus-visible { background: var(--bg); }
+.skill { font-weight: 500; display: flex; gap: var(--space-2); align-items: baseline; flex-wrap: wrap; }
+.tag { font-size: 0.75rem; font-weight: 500; color: var(--human); background: color-mix(in srgb, var(--human) 12%, white); border-radius: var(--radius-s); padding: 0 6px; }
+.track { position: relative; height: 26px; }
+.zero { position: absolute; top: -6px; bottom: -6px; width: 1px; background: var(--ink); opacity: 0.3; }
+.interval { position: absolute; top: 9px; height: 8px; border-radius: 4px; background: var(--platform); opacity: 0.35; }
+.judge-blind .interval { background: repeating-linear-gradient(135deg, var(--human) 0 3px, transparent 3px 6px); opacity: 0.55; }
+.est { position: absolute; top: 7px; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: var(--platform); box-shadow: 0 0 0 2px var(--surface); }
+.judge-blind .est { background: var(--human); }
+.truth { position: absolute; top: 2px; width: 3px; height: 22px; margin-left: -1.5px; background: var(--ink); border-radius: 2px; }
+.hurt .skill { color: var(--alarm); }
+.hurt .truth { background: var(--alarm); }
+@media (max-width: 680px) {
+  .verdicts { grid-template-columns: 1fr; }
+  .ledger-head, .ledger-row { grid-template-columns: 1fr 2fr; }
+  .ledger-head .num, .ledger-row .num { display: none; }
+}

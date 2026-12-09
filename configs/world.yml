@@ -1,0 +1,65 @@
+# The simulated world: what is true about each model, and how each instrument sees it.
+# Nothing in src/vel/evals reads this file; the eval toolbox sees only what an instrument returns.
+
+skills:
+  # product_weight: share of real product traffic that needs the skill (what the product team says matters)
+  # eval_share: share of the standard benchmark prompt set that tests it (how labs usually weight it)
+  # judge_sensitivity: how much of a real quality change the VLM judge sees (1 = all of it)
+  # clip_sensitivity: the same for the embedding-similarity metric
+  prompt_adherence:  {modality: image, product_weight: 0.20, eval_share: 0.25, judge_sensitivity: 0.90, clip_sensitivity: 0.55}
+  aesthetics:        {modality: image, product_weight: 0.15, eval_share: 0.20, judge_sensitivity: 0.90, clip_sensitivity: 0.10}
+  photorealism:      {modality: image, product_weight: 0.10, eval_share: 0.10, judge_sensitivity: 0.80, clip_sensitivity: 0.10}
+  text_rendering:    {modality: image, product_weight: 0.12, eval_share: 0.05, judge_sensitivity: 0.20, clip_sensitivity: 0.15}
+  counting:          {modality: image, product_weight: 0.08, eval_share: 0.05, judge_sensitivity: 0.20, clip_sensitivity: 0.05}
+  spatial_relations: {modality: image, product_weight: 0.08, eval_share: 0.05, judge_sensitivity: 0.55, clip_sensitivity: 0.05}
+  anatomy_hands:     {modality: image, product_weight: 0.08, eval_share: 0.10, judge_sensitivity: 0.60, clip_sensitivity: 0.05}
+  edit_preservation: {modality: image, product_weight: 0.09, eval_share: 0.05, judge_sensitivity: 0.70, clip_sensitivity: 0.30}
+  motion_coherence:  {modality: video, product_weight: 0.06, eval_share: 0.10, judge_sensitivity: 0.50, clip_sensitivity: 0.05}
+  audio_sync:        {modality: video, product_weight: 0.04, eval_share: 0.05, judge_sensitivity: 0.15, clip_sensitivity: 0.00}
+
+blind_below: 0.35        # a skill the judge sees less than this is truly a blind spot (used only to score the report)
+
+quality:                 # quality of one sample on its skill: Phi(capability - prompt difficulty + seed noise)
+  capability_sd: 0.5     # spread of the baseline checkpoint's skills
+  difficulty_sd: 0.8
+  seed_sd: 0.9
+  seed_correlation: 0.85 # the same seed on two nearby checkpoints gives correlated samples
+  aesthetic_seed_sd: 0.6
+
+instruments:
+  judge:   {noise: 0.06, halo: 0.30}                 # halo: how much the judge rewards aesthetics on any question
+  rubric:  {noise: 0.08, halo: 0.05, rater_bias_sd: 0.03}   # a human answering one rubric question about one sample
+  arena:   {noise: 0.12, halo: 0.80, position_bias: 0.04, attention_fail: 0.08}  # a human picking the better of two
+  clip:    {noise: 0.10, halo: 0.05}
+  fid:     {noise: 0.6, aesthetics: 1.0, photorealism: 1.0, sample_bias: 40.0}   # distribution distance; lower is better
+
+costs_eur:               # per unit
+  image_sample: 0.002
+  video_sample: 0.04
+  judge_call: 0.004
+  rubric_rating: 0.35
+  arena_vote: 0.25
+
+comparisons:             # candidate checkpoints compared with a baseline, by kind of change
+  per_replicate: 120
+  kinds:
+    no_change:          {share: 0.20}
+    broad_win:          {share: 0.25, skills: [3, 5], delta: [0.12, 0.30]}
+    small_win:          {share: 0.15, skills: [1, 2], delta: [0.06, 0.12]}
+    aesthetic_tradeoff: {share: 0.20, up: {aesthetics: [0.30, 0.50], photorealism: [0.10, 0.25]}, down: [0.30, 0.60]}
+    hidden_regression:  {share: 0.20, up_skills: [2, 3], up: [0.10, 0.25], down: [0.30, 0.60]}
+
+truth:                   # what the oracle ships
+  ship_margin: 0.004     # product-weighted quality gain worth shipping (0..1 quality points)
+  guard: 0.03            # and no skill may lose more than this (quality points, 0..1)
+
+training_runs:
+  per_replicate: 30
+  evals: 40              # checkpoints evaluated per run
+  learning: {gain: [0.2, 0.5], tau: [6, 14]}
+  regression: {share: 0.5, onset: [8, 30], drop: [0.25, 0.45], over: 3}
+  emergence:  {share: 0.4, onset: [8, 30], jump: [0.35, 0.6], over: 2}
+
+splits:
+  dev:     {seed: 11,  replicates: 6}
+  heldout: {seed: 907, replicates: 6, judge_shift: {spatial_relations: 0.30, counting: 0.45, motion_coherence: 0.25}}

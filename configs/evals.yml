@@ -1,0 +1,125 @@
+# The eval toolbox: what the lab knows and decides. Nothing here is true about the world; it is policy.
+
+skills:                     # from the product team (traffic share) and the benchmark (prompt share)
+  prompt_adherence:  {product_weight: 0.20, eval_share: 0.25}
+  aesthetics:        {product_weight: 0.15, eval_share: 0.20}
+  photorealism:      {product_weight: 0.10, eval_share: 0.10}
+  text_rendering:    {product_weight: 0.12, eval_share: 0.05}
+  counting:          {product_weight: 0.08, eval_share: 0.05}
+  spatial_relations: {product_weight: 0.08, eval_share: 0.05}
+  anatomy_hands:     {product_weight: 0.08, eval_share: 0.10}
+  edit_preservation: {product_weight: 0.09, eval_share: 0.05}
+  motion_coherence:  {product_weight: 0.06, eval_share: 0.10}
+  audio_sync:        {product_weight: 0.04, eval_share: 0.05}
+
+guard: 0.03                 # no skill may lose more than this (quality points on the rubric scale)
+regression_test:            # hold on evidence of a material regression in any skill
+  family_alpha: 0.10        # shared across all skills (Bonferroni), so ten skills do not mean ten chances of a false hold
+  material: 0.5             # and the estimate itself must be below this share of the guard
+alpha: 0.10                 # two-sided 90% intervals
+blind:
+  min_correlation: 0.35     # judge and human differences correlate less than this on the anchor: the judge cannot see it
+  min_anchor: 15
+
+designs:
+  auto_metrics:
+    label: CLIP score and FID
+    kind: auto
+    prompts: 2000
+    seeds: 1
+    paired: false
+  arena:
+    label: Human arena win rate (status quo)
+    kind: arena
+    votes: 1600
+  judge:
+    label: VLM judge mean score
+    kind: judge_mean
+    prompts: 1000
+    seeds: 1
+    paired: false
+  judge_ci:
+    label: VLM judge with intervals
+    kind: judge_ci
+    prompts: 3000
+    seeds: 4
+    paired: true
+  platform:
+    label: Platform
+    kind: platform
+    prompts: 3000
+    seeds: 4
+    paired: true
+    allocation: product     # prompts per skill follow product weight, with a floor
+    min_prompts: 150
+    weights: product
+    anchor_per_skill: 40    # human-rated prompts per skill in stage 1
+    adaptive_prompts: 300   # more human-rated prompts, spent where intervals are too wide
+    guard: true
+  platform_unpaired:
+    label: "Platform, seeds not shared"
+    kind: platform
+    prompts: 3000
+    seeds: 4
+    paired: false
+    allocation: product
+    min_prompts: 150
+    weights: product
+    anchor_per_skill: 40
+    adaptive_prompts: 300
+    guard: true
+  platform_fixed_anchor:
+    label: "Platform, same human budget spread evenly"
+    kind: platform
+    prompts: 3000
+    seeds: 4
+    paired: true
+    allocation: product
+    min_prompts: 150
+    weights: product
+    anchor_per_skill: 70
+    adaptive_prompts: 0
+    guard: true
+  platform_judge_only:
+    label: "Platform, no human anchor"
+    kind: platform
+    prompts: 3000
+    seeds: 4
+    paired: true
+    allocation: product
+    min_prompts: 150
+    weights: product
+    anchor_per_skill: 0
+    adaptive_prompts: 0
+    guard: true
+  platform_benchmark_weights:
+    label: "Platform, benchmark weights"
+    kind: platform
+    prompts: 3000
+    seeds: 4
+    paired: true
+    allocation: eval
+    min_prompts: 0
+    weights: eval
+    anchor_per_skill: 40
+    adaptive_prompts: 300
+    guard: true
+  oracle:
+    label: Oracle (true quality)
+    kind: oracle
+
+baseline: arena
+proposed: platform
+
+monitor:                    # watching a training run, one eval per checkpoint
+  lag: 4                    # compare each checkpoint with the one this many evals before it
+  prompts: 400
+  seeds: 2
+  calibration_per_skill: 40 # human-rated prompts per skill once, at the start, to learn what the judge cannot see
+  human_per_skill: 24       # rubric prompts per eval, only for skills the judge cannot see
+  cusum: {k: 0.5, h: 5.0}   # one-sided CUSUM on standardised changes
+  aggregate_sigmas: 3.0
+  designs:
+    aggregate_drop: {label: "Aggregate judge score, alarm on a 3-sigma drop"}
+    skill_cusum_judge: {label: "Per-skill judge CUSUM"}
+    platform: {label: "Platform: humans where the judge is blind"}

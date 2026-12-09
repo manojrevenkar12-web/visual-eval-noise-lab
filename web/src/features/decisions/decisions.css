@@ -1,0 +1,22 @@
+.decisions { margin-top: var(--space-5); background: var(--surface); border-radius: var(--radius-m); padding: var(--space-2) 0; }
+.dec-head, .dec-row { display: grid; grid-template-columns: minmax(200px, 1.4fr) 3fr 110px 130px; gap: var(--space-4); align-items: center; padding: var(--space-2) var(--space-5); }
+.dec-head { color: var(--muted); font-size: var(--size-1); }
+.dec-scale { display: flex; justify-content: space-between; }
+.dec-row { border-top: 1px solid var(--rule); min-height: 44px; }
+.dec-row:hover, .dec-row:focus-visible { background: var(--bg); }
+.dec-label { font-weight: 500; }
+.dec-row.platform .dec-label { font-weight: 600; }
+.dec-track { position: relative; height: 28px; }
+.dec-mid { position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: var(--rule); }
+.whisker { position: absolute; top: 13px; height: 2px; border-radius: 2px; background: var(--other); }
+.dot { position: absolute; top: 8px; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: var(--other); box-shadow: 0 0 0 2px var(--surface); }
+.value { position: absolute; top: 4px; font-size: var(--size-1); color: var(--muted); white-space: nowrap; }
+.platform .whisker, .platform .dot { background: var(--platform); }
+.status-quo .whisker, .status-quo .dot { background: var(--status-quo); }
+.platform .value, .status-quo .value { color: var(--ink); }
+.num { text-align: right; }
+.num.bad { color: var(--alarm); font-weight: 600; }
+@media (max-width: 680px) {
+  .dec-head, .dec-row { grid-template-columns: 1fr 70px; }
+  .dec-scale, .dec-track, .dec-head span:last-child, .dec-row > span:last-of-type { display: none; }
+}
